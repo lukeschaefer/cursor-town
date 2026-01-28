@@ -1,0 +1,107 @@
+:root {
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  background: #1a1a2e;
+  color: #ffffffde;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+#app {
+  position: relative;
+  min-height: 100vh;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+h1 {
+  font-size: 2em;
+  margin: 0 0 1rem;
+}
+
+#gong-button {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 4rem;
+  font-weight: bold;
+  padding: 2rem 4rem;
+  border: none;
+  border-radius: 1rem;
+  background: linear-gradient(145deg, #ffd700, #ff8c00);
+  color: #1a1a2e;
+  cursor: pointer;
+  box-shadow: 0 8px 32px rgba(255, 215, 0, 0.4);
+  transition: transform 0.1s, box-shadow 0.1s, opacity 0.3s;
+}
+
+#gong-button:hover:not(:disabled) {
+  transform: translate(-50%, -50%) scale(1.05);
+  box-shadow: 0 12px 48px rgba(255, 215, 0, 0.6);
+}
+
+#gong-button:active:not(:disabled) {
+  transform: translate(-50%, -50%) scale(0.98);
+}
+
+#gong-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+#gong-button.shaking {
+  animation: shake 3s ease-out forwards;
+}
+
+@keyframes shake {
+  0% { transform: translate(-50%, -50%) rotate(0deg) scale(1.1); }
+  2% { transform: translate(-50%, -50%) rotate(-15deg) scale(1.1); }
+  4% { transform: translate(-50%, -50%) rotate(15deg) scale(1.08); }
+  6% { transform: translate(-50%, -50%) rotate(-12deg) scale(1.06); }
+  8% { transform: translate(-50%, -50%) rotate(12deg) scale(1.05); }
+  10% { transform: translate(-50%, -50%) rotate(-10deg) scale(1.04); }
+  12% { transform: translate(-50%, -50%) rotate(10deg) scale(1.03); }
+  15% { transform: translate(-50%, -50%) rotate(-8deg) scale(1.02); }
+  18% { transform: translate(-50%, -50%) rotate(8deg) scale(1.01); }
+  22% { transform: translate(-50%, -50%) rotate(-5deg) scale(1); }
+  26% { transform: translate(-50%, -50%) rotate(5deg); }
+  32% { transform: translate(-50%, -50%) rotate(-3deg); }
+  40% { transform: translate(-50%, -50%) rotate(3deg); }
+  50% { transform: translate(-50%, -50%) rotate(-2deg); }
+  62% { transform: translate(-50%, -50%) rotate(1deg); }
+  76% { transform: translate(-50%, -50%) rotate(-0.5deg); }
+  100% { transform: translate(-50%, -50%) rotate(0deg); }
+}
+
+#cursors {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 100;
+}
+
+.cursor {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: #4ecdc4;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: left 0.1s linear, top 0.1s linear;
+  box-shadow: 0 0 10px rgba(78, 205, 196, 0.5);
+}
+
+.cursor.self {
+  background: #ff6b6b;
+  box-shadow: 0 0 10px rgba(255, 107, 107, 0.5);
+}

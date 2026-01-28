@@ -1,7 +1,13 @@
+export enum PlayerState {
+  ACTIVE = "ACTIVE",
+  SLIDE_ANIMATION = "SLIDE_ANIMATION",
+}
+
 export interface Player {
   id: string;
   x: number;
   y: number;
+  state: PlayerState;
 }
 
 export interface GongState {
